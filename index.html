@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#d8e2ed">
+<meta name="referrer" content="no-referrer">
+<title>Imabari Towel Japan · Digital Art Gallery Preview</title>
+<meta name="description" content="A preview of the Imabari towel gallery. Walk among the clouds, visit the makers and explore the five-second water test.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Imabari Towel Japan · Gallery preview">
+<meta property="og:description" content="Explore an exhibition of cotton, craft and water above the clouds.">
+<meta property="og:image" content="https://goblincore.github.io/imabari-preview/orb.jpg">
+<meta property="og:image:alt" content="A white towel drapes over a round gallery floating above clouds.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/imabari-towel-logo-CcyGdsZG.png" type="image/png">
+<link rel="stylesheet" href="./assets/gallery-BsqCPKDq.css">
+<link rel="modulepreload" href="./assets/gallery-_r4TW72a.js">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#d8e2ed}
+#arrival{position:fixed;inset:0;z-index:1000;background:#d8e2ed url('./orb.jpg') center/cover no-repeat;pointer-events:none}
+#arrival p{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;max-width:88%;width:max-content;box-sizing:border-box;border-radius:16px;padding:.9rem 1.3rem;font:500 15px/1.6 system-ui,sans-serif;background:#fafaf7ed;color:#27323a}
+</style>
+</head>
+<body>
+<div id="arrival" role="status"><p hidden id="unavailable"></p><noscript><p>Enable JavaScript to explore this gallery.<br><span lang="ja">JavaScript を有効にしてください。</span></p></noscript></div>
+<script type="module">
+try {
+  await import('./assets/gallery-_r4TW72a.js');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('arrival')?.remove()));
+} catch (error) {
+  const tip=document.getElementById('unavailable');
+  const ja=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ja');
+  document.documentElement.lang=ja?'ja':'en';
+  tip.textContent=ja?'ギャラリーを開けませんでした。WebGL 2 対応のブラウザで再度お試しください。':'The gallery couldn’t load. Try opening this link in a browser with WebGL 2 enabled.';
+  tip.hidden=false;
+  console.error(error);
+}
+</script>
+</body>
+</html>
